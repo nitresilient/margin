@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin – a journal that reads back</title>
+<meta name="description" content="A private journal that shows your mood trends, thinking patterns and decision accuracy. Your entries stay on your device.">
+<meta name="theme-color" content="#0f6e78">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Margin</h1><button class="btn ghost sm" id="theme" aria-label="Switch light or dark theme">Theme</button></header>
+<p class="sub">Write freely. Margin reads your entries back to you as patterns. Your journal stays on this device.</p>
+<nav role="tablist">
+<button role="tab" data-tab="write" aria-selected="true">Write</button>
+<button role="tab" data-tab="insights" aria-selected="false">Insights</button>
+<button role="tab" data-tab="entries" aria-selected="false">Entries</button>
+</nav>
+<section id="write">
+<div class="card">
+<h2 id="prompt">What’s on your mind today?</h2>
+<textarea id="text" aria-labelledby="prompt" placeholder="What happened, how you felt, what you’re weighing up…"></textarea>
+<div class="row">
+<label>Mood: <b id="mv">3</b>/5 <input type="range" id="mood" min="1" max="5" value="3"></label>
+<label>Energy: <b id="ev">3</b>/5 <input type="range" id="energy" min="1" max="5" value="3"></label>
+</div>
+<div class="row">
+<label class="chk"><input type="checkbox" id="isdec"> This entry is about a decision I’m making</label>
+<label id="confbox" class="hide">Confidence it’s the right call: <b id="cv">3</b>/5 <input type="range" id="conf" min="1" max="5" value="3"></label>
+</div>
+<button class="btn" id="save">Save entry</button>
+<span id="msg" class="muted" role="status" style="margin-left:12px"></span>
+</div>
+</section>
+<section id="insights" class="hide"></section>
+<section id="entries" class="hide"></section>
+<div class="card" style="margin-top:28px">
+<h2>Your data</h2>
+<p class="muted" style="margin-top:0">Entries are stored only in this browser. Export a backup before clearing browser data or switching devices.</p>
+<button class="btn ghost sm" id="exp">Export backup</button>
+<button class="btn ghost sm" id="imp">Import backup</button>
+<button class="btn ghost sm" id="demo">Load sample data</button>
+<input type="file" id="file" accept="application/json" class="hide">
+<p class="muted" style="font-size:13px;margin-bottom:0">Margin is a reflection tool, not medical advice. If you’re struggling, please talk to someone you trust or a professional.</p>
+</div>
+</div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

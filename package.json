@@ -1,0 +1,11 @@
+{
+  "name": "margin-journal",
+  "version": "1.0.0",
+  "description": "A private journal that reads your entries back as patterns. Device-first, installable PWA, optional AI add-on.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve public -l 3000",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
